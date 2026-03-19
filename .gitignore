@@ -1,0 +1,69 @@
+# ─── Node Modules ────────────────────────────────────────
+node_modules/
+**/node_modules/
+
+# ─── Environment Variables ───────────────────────────────
+.env
+.env.local
+.env.development
+.env.production
+**/.env
+
+# ─── Expo / React Native ─────────────────────────────────
+.expo/
+.expo-shared/
+dist/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# ─── EAS Build ───────────────────────────────────────────
+.easignore
+
+# ─── Logs ────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+
+# ─── OS Files ────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── VS Code ─────────────────────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+
+# ─── Build Output ────────────────────────────────────────
+build/
+dist/
+*.apk
+*.aab
+*.ipa
+
+# ─── Package Lock (optional — remove if you want to keep) 
+# package-lock.json
+
+# ─── MongoDB ─────────────────────────────────────────────
+data/
+
+# ─── Misc ────────────────────────────────────────────────
+.cache/
+.temp/
+tmp/
+```
+
+**Kahan rakho:**
+
+Root folder mein — `Project AI/` ke andar:
+```
+PROJECT AI/
+├── .gitignore    ← YE FILE YAHAN
+├── backend/
+└── user-app/

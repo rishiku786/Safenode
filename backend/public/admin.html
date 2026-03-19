@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AIoT Admin Live Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .alert-box {
+            background: #ffe6e6;
+            border: 2px solid red;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚨 Admin Live Emergency Dashboard</h1>
+
+    <div id="alerts"></div>
+
+    <!-- Socket.io CDN -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <script>
+        // Connect to backend server
+        const socket = io("http://localhost:5000");
+
+        socket.on("connect", () => {
+            console.log("Connected to server");
+        });
+
+        // Listen for emergency alerts
+        socket.on("emergencyAlert", (data) => {
+
+            const alertsDiv = document.getElementById("alerts");
+
+            const alertBox = document.createElement("div");
+            alertBox.classList.add("alert-box");
+
+            alertBox.innerHTML = `
+                <h3>🚨 EMERGENCY ALERT</h3>
+                <p><strong>User:</strong> ${data.userName}</p>
+                <p><strong>Temperature:</strong> ${data.temperature}</p>
+                <p><strong>Motion:</strong> ${data.motion}</p>
+                <p><strong>Location:</strong> ${data.location.latitude}, ${data.location.longitude}</p>
+            `;
+
+            alertsDiv.prepend(alertBox);
+        });
+    </script>
+
+</body>
+</html>

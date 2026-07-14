@@ -17,12 +17,13 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Use Node.js ${{ matrix.node-version }}
+    - name: Checkout code
       uses: actions/setup-node@v4
       with:
-        node-version: ${{ matrix.node-version }}
+        submodules: recursive
 
     - name: Build
+    working-directory: ./user-app
       run: |
         npm install
         npx webpack
